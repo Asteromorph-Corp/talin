@@ -1403,6 +1403,86 @@
               }
             ],
             "description": "An image content block."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AudioContent",
+                "description": "An audio content block."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "audio"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "An audio content block."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VideoContent",
+                "description": "A video content block."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "video"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "A video content block."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DocumentContent",
+                "description": "A document content block."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "document"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "A document content block."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Function",
+                "description": "A function block."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "function"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "A function block."
           }
         ]
       },

@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 use serde_with::base64::Base64;
 use serde_with::{serde_as, skip_serializing_none};
 
+use crate::gemini_interactions::types::Function;
 use crate::gemini_interactions::types::utils::impl_extra_accessors;
 use crate::utils::{string_enum, tagged_enum};
 
@@ -36,6 +37,14 @@ tagged_enum! {
         Text(TextContent),
         /// An image content block.
         Image(ImageContent),
+        /// An audio content block.
+        Audio(AudioContent),
+        /// A video content block.
+        Video(VideoContent),
+        /// A document content block.
+        Document(DocumentContent),
+        /// A function block.
+        Function(Function),
     }
 }
 
