@@ -101,6 +101,10 @@ pub struct SpeakerConfig {
     /// Individual speaker configurations.
     #[cfg_attr(test, schema(nullable = false))]
     pub speakers: Option<Vec<SpeechConfig>>,
+
+    /// Controls text normalization before speech synthesis.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub text_normalization: Option<TextNormalization>,
 }
 
 /// The configuration for speech interaction.
@@ -120,6 +124,19 @@ pub struct SpeechConfig {
     /// The voice of the speaker.
     #[cfg_attr(test, schema(nullable = false))]
     pub voice: Option<String>,
+}
+
+string_enum! {
+    /// Controls text normalization before speech synthesis.
+    #[serde(rename_all = "snake_case")]
+    pub enum TextNormalization {
+        /// Automatically determines whether to apply text normalization based on the model and speech mode.
+        Auto,
+        /// Enables text normalization for numbers, currencies, dates, and units.
+        Enabled,
+        /// Disables text normalization for pre-normalized or phonetic inputs.
+        Disabled,
+    }
 }
 
 /// Configuration for speech recognition (transcription).

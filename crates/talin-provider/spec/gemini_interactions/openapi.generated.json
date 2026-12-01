@@ -3169,6 +3169,10 @@
               "$ref": "#/components/schemas/SpeechConfig"
             },
             "type": "array"
+          },
+          "text_normalization": {
+            "$ref": "#/components/schemas/TextNormalization",
+            "description": "Controls text normalization before speech synthesis."
           }
         },
         "type": "object"
@@ -4357,6 +4361,15 @@
           "text"
         ],
         "type": "object"
+      },
+      "TextNormalization": {
+        "description": "Controls text normalization before speech synthesis.",
+        "enum": [
+          "auto",
+          "enabled",
+          "disabled"
+        ],
+        "type": "string"
       },
       "TextOutputMimeType": {
         "description": "The MIME type of a text output.",
