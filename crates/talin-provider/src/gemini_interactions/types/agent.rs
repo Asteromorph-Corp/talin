@@ -63,16 +63,16 @@ pub enum KnownModel {
     /// Gemini 3.8 Flash
     #[serde(rename = "gemini-3.8-flash")]
     Gemini38Flash,
-    /// Gemini 4 Argon, a frontier model built to solve the hardest problems with depth and
-    /// precision across real-world software engineering and knowledge work.
+    /// Gemini 4 Neon
+    #[serde(rename = "gemini-4-neon")]
+    Gemini4Neon,
+    /// Gemini 4 Argon
     #[serde(rename = "gemini-4-argon")]
     Gemini4Argon,
-    /// Gemini 4 Carbon, a reasoning model built for sustained agentic coding, multimodal
-    /// knowledge work, scientific discovery, and cybersecurity defense.
+    /// Gemini 4 Carbon
     #[serde(rename = "gemini-4-carbon")]
     Gemini4Carbon,
-    /// Gemini 4 Hydrogen, a model with frontier-level intelligence, built for fast, dependable
-    /// execution across coding, agentic workflows, and multimodal knowledge work.
+    /// Gemini 4 Hydrogen
     #[serde(rename = "gemini-4-hydrogen")]
     Gemini4Hydrogen,
 

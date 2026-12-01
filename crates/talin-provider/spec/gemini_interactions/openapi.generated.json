@@ -1403,6 +1403,86 @@
               }
             ],
             "description": "An image content block."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AudioContent",
+                "description": "An audio content block."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "audio"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "An audio content block."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VideoContent",
+                "description": "A video content block."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "video"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "A video content block."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DocumentContent",
+                "description": "A document content block."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "document"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "A document content block."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Function",
+                "description": "A function block."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "function"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "A function block."
           }
         ]
       },
@@ -2464,6 +2544,7 @@
           "gemini-3.6-flash",
           "gemini-3.7-flash",
           "gemini-3.8-flash",
+          "gemini-4-neon",
           "gemini-4-argon",
           "gemini-4-carbon",
           "gemini-4-hydrogen",
@@ -3088,6 +3169,10 @@
               "$ref": "#/components/schemas/SpeechConfig"
             },
             "type": "array"
+          },
+          "text_normalization": {
+            "$ref": "#/components/schemas/TextNormalization",
+            "description": "Controls text normalization before speech synthesis."
           }
         },
         "type": "object"
@@ -4276,6 +4361,15 @@
           "text"
         ],
         "type": "object"
+      },
+      "TextNormalization": {
+        "description": "Controls text normalization before speech synthesis.",
+        "enum": [
+          "auto",
+          "enabled",
+          "disabled"
+        ],
+        "type": "string"
       },
       "TextOutputMimeType": {
         "description": "The MIME type of a text output.",
