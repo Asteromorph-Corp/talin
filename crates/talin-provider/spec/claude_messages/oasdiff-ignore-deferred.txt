@@ -12,4 +12,4 @@
 # When the current version reaches or exceeds the specified version, CI will fail until the entry is addressed.
 # See spec/README.md for more information.
 
-#@ 0.2.0 regroup `KnownModel` variants by family (new variants were appended to avoid shifting discriminants)
+# --- No deferred entries at this time ---

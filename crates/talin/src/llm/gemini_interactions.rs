@@ -124,7 +124,7 @@ impl Llm for GeminiInteractions {
         // flattened into a single ordered step list.
         let steps = items.into_iter().flatten().collect::<Vec<Step>>();
 
-        let mut inner = ModelInteraction::new(self.model.clone(), steps);
+        let mut inner = ModelInteraction::new(self.model.clone()).with_input(steps);
 
         if !system.is_empty() {
             inner.system_instruction = Some(system.join("\n\n"));
@@ -182,15 +182,15 @@ impl Llm for GeminiInteractions {
         }
 
         let mut steps = match request.inner.input {
-            InteractionsInput::Steps(steps) => steps,
-            InteractionsInput::Content(content) => vec![Step::user_input(vec![content])],
-            InteractionsInput::Contents(contents) => vec![Step::user_input(contents)],
-            InteractionsInput::Text(text) => vec![Step::user_text(text)],
+            Some(InteractionsInput::Steps(steps)) => steps,
+            Some(InteractionsInput::Content(content)) => vec![Step::user_input(vec![content])],
+            Some(InteractionsInput::Contents(contents)) => vec![Step::user_input(contents)],
+            Some(InteractionsInput::Text(text)) => vec![Step::user_text(text)],
             _ => Vec::new(),
         };
         steps.extend(partial.native);
         steps.push(Step::user_text(CONTINUE_PARTIAL));
-        request.inner.input = InteractionsInput::Steps(steps);
+        request.inner.input = Some(InteractionsInput::Steps(steps));
         Ok(request)
     }
 
