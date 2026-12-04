@@ -13,7 +13,7 @@ jobs:
   # Release unpublished packages
   release-plz-release:
     name: Release-plz release
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     if: github.repository == 'Asteromorph-Corp/talin'
     permissions:
       contents: write
@@ -62,7 +62,7 @@ jobs:
   # Create a PR with the new versions and changelog, preparing the next release.
   release-plz-pr:
     name: Release PR
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.repository == 'Asteromorph-Corp/talin'
     permissions:
       contents: write
