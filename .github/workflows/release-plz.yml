@@ -87,17 +87,6 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Configure Cargo auth
-        env:
-          KELLNR_REGISTRY_URL: ${{ secrets.KELLNR_REGISTRY_URL }}
-        run: |
-          mkdir -p ~/.cargo
-          cat > ~/.cargo/config.toml <<CARGO_EOF
-          [registries.kellnr]
-          index = "sparse+https://${KELLNR_REGISTRY_URL}/api/v1/crates/"
-          credential-provider = ["cargo:token"]
-          CARGO_EOF
-
       - name: Setup gh cli
         uses: dev-hanz-ops/install-gh-cli-action@v0.3.0
 
@@ -105,7 +94,5 @@ jobs:
         uses: release-plz/action@v0.5
         with:
           command: release-pr
-          registry: kellnr
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-          CARGO_REGISTRIES_KELLNR_TOKEN: ${{ secrets.KELLNR_PUBLISH_TOKEN }}
