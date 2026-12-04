@@ -2758,7 +2758,7 @@ dependencies = [
 
 [[package]]
 name = "talin"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2800,7 +2800,7 @@ dependencies = [
 
 [[package]]
 name = "talin-build"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "blake3",
  "heck",
@@ -2828,7 +2828,7 @@ dependencies = [
 
 [[package]]
 name = "talin-macros"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "heck",
  "indoc",
@@ -2842,7 +2842,7 @@ dependencies = [
 
 [[package]]
 name = "talin-provider"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-openai",
  "async-trait",
