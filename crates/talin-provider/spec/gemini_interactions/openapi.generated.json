@@ -821,8 +821,7 @@
           }
         },
         "required": [
-          "model",
-          "input"
+          "model"
         ]
       },
       "Delivery": {
