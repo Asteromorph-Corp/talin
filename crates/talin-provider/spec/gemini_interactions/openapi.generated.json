@@ -2571,6 +2571,10 @@
             },
             "type": "array"
           },
+          "credential": {
+            "description": "Reference to a server-managed credential resource by ID.",
+            "type": "string"
+          },
           "defer_loading": {
             "description": "If true, loading of tools on this MCP server is deferred.",
             "type": "boolean"
