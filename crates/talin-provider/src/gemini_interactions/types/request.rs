@@ -37,7 +37,8 @@ pub struct ModelInteraction {
     pub model: ModelOption,
 
     /// The input for the interaction.
-    pub input: InteractionsInput,
+    #[cfg_attr(test, schema(nullable = false))]
+    pub input: Option<InteractionsInput>,
 
     /// Configuration parameters for the model interaction.
     #[cfg_attr(test, schema(nullable = false))]
@@ -219,11 +220,11 @@ impl CreateInteractionRequest {
 
 impl ModelInteraction {
     /// Creates model interaction parameters from a model and an input.
-    pub fn new(model: impl Into<ModelOption>, input: impl Into<InteractionsInput>) -> Self {
+    pub fn new(model: impl Into<ModelOption>) -> Self {
         #[allow(deprecated)]
         Self {
             model: model.into(),
-            input: input.into(),
+            input: None,
             generation_config: None,
             system_instruction: None,
             tools: None,
@@ -241,6 +242,12 @@ impl ModelInteraction {
             store: None,
             stream: None,
         }
+    }
+
+    /// Sets the input for the interaction.
+    pub fn with_input(mut self, input: impl Into<InteractionsInput>) -> Self {
+        self.input = Some(input.into());
+        self
     }
 
     /// Sets the generation configuration.

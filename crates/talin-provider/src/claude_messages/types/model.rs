@@ -29,6 +29,14 @@ pub enum KnownModel {
     #[serde(rename = "claude-sonnet-5-5")]
     ClaudeSonnet55,
 
+    /// `"claude-fable-5-2"`
+    #[serde(rename = "claude-fable-5-2")]
+    ClaudeFable52,
+
+    /// `"claude-mythos-5-2"`
+    #[serde(rename = "claude-mythos-5-2")]
+    ClaudeMythos52,
+
     /// `"claude-fable-5-1"`
     #[serde(rename = "claude-fable-5-1")]
     ClaudeFable51,
@@ -80,18 +88,6 @@ pub enum KnownModel {
     /// `"claude-opus-4-5"`
     #[serde(rename = "claude-opus-4-5")]
     ClaudeOpus45,
-
-    /// `"claude-sonnet-4-5"`
-    #[serde(rename = "claude-sonnet-4-5")]
-    ClaudeSonnet45,
-
-    /// `"claude-fable-5-2"`
-    #[serde(rename = "claude-fable-5-2")]
-    ClaudeFable52,
-
-    /// `"claude-mythos-5-2"`
-    #[serde(rename = "claude-mythos-5-2")]
-    ClaudeMythos52,
 }
 
 impl Model {
@@ -125,7 +121,6 @@ impl KnownModel {
             KnownModel::ClaudeSonnet46 => "claude-sonnet-4-6",
             KnownModel::ClaudeHaiku45 => "claude-haiku-4-5",
             KnownModel::ClaudeOpus45 => "claude-opus-4-5",
-            KnownModel::ClaudeSonnet45 => "claude-sonnet-4-5",
         }
     }
 }

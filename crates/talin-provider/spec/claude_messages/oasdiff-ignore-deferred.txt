@@ -12,9 +12,4 @@
 # When the current version reaches or exceeds the specified version, CI will fail until the entry is addressed.
 # See spec/README.md for more information.
 
-#@ 0.2.0 regroup `KnownModel` variants by family (new variants were appended to avoid shifting discriminants)
-
-#@ 0.2.0 drop `KnownModel::ClaudeSonnet45`
-post /v1/messages removed the enum value `claude-sonnet-4-5` of the request property `model/oneOf[subschema #1]/`
-post /v1/messages added the new `claude-sonnet-4-5` enum value to the `model/oneOf[subschema #1]/` response property for the response status `200` (media type: application/json)
-post /v1/messages added the new `claude-sonnet-4-5` enum value to the `oneOf[subschema #1: message_start]/message/model/oneOf[subschema #1]/` response property for the response status `200` (media type: text/event-stream)
+# --- No deferred entries at this time ---
