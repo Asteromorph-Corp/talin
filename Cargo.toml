@@ -68,5 +68,5 @@ proc-macro-crate = "3.2.0"
 # codegen utils
 proc-macro2 = "1.0.95"
 proc-macro2-diagnostics = { version = "0.10", default-features = false }
-quote = "1.0.37"
+quote = "1.0.38"
 syn = "2.0.87"
