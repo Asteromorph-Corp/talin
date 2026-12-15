@@ -80,6 +80,25 @@ pub struct ImageConfig {
     /// The size of the generated image.
     #[cfg_attr(test, schema(nullable = false, value_type = Option<String>))]
     pub image_size: Option<ImageSize>,
+
+    /// Image task.
+    ///
+    /// If not specified, the model decides what to do from\nthe input prompt and images.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub task: Option<ImageTask>,
+}
+
+string_enum! {
+    /// The task for image generation.
+    #[serde(rename_all = "snake_case")]
+    pub enum ImageTask {
+        /// Upscales the input images to [`ImageConfig::image_size`] without changing their content.
+        ///
+        /// Returns one image per input image, in input order.
+        Upscale,
+        /// Generates an image as separate SVG layers.
+        SvgLayering,
+    }
 }
 
 /// Speaker or speech configuration.

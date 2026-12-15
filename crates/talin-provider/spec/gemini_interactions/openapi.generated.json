@@ -2032,6 +2032,10 @@
           "image_size": {
             "description": "The size of the generated image.",
             "type": "string"
+          },
+          "task": {
+            "$ref": "#/components/schemas/ImageTask",
+            "description": "Image task.\n\nIf not specified, the model decides what to do from\\nthe input prompt and images."
           }
         },
         "type": "object"
@@ -2163,6 +2167,14 @@
           "2K",
           "4K",
           "8K"
+        ],
+        "type": "string"
+      },
+      "ImageTask": {
+        "description": "The task for image generation.",
+        "enum": [
+          "upscale",
+          "svg_layering"
         ],
         "type": "string"
       },
