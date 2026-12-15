@@ -15,6 +15,7 @@ mod memory_tool;
 mod response_inclusion;
 mod text_editor_tool;
 mod tool_search_tool;
+mod wait;
 mod web_fetch_tool;
 mod web_search_tool;
 
@@ -29,6 +30,7 @@ pub use memory_tool::*;
 pub use response_inclusion::*;
 pub use text_editor_tool::*;
 pub use tool_search_tool::*;
+pub use wait::*;
 pub use web_fetch_tool::*;
 pub use web_search_tool::*;
 
@@ -108,6 +110,9 @@ tagged_enum! {
         #[serde( rename = "tool_search_tool_bm25_20251119", alias = "tool_search_tool_bm25" )]
         @schema(title = "Bm25ToolSearch20251119")
         Bm25ToolSearch20251119(Bm25ToolSearchTool20251119),
+        /// Wait tool (2026-11-01).
+        #[serde(rename = "wait_20261101")]
+        Wait20261101(WaitTool20261101),
         /// A toolset provided by an MCP server.
         #[cfg(feature = "mcp-client-2025-11-20")]
         McpToolset(McpToolset),

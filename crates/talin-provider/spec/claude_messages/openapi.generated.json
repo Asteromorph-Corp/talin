@@ -9361,6 +9361,29 @@
               }
             ],
             "description": "BM25 tool search tool (2025-11-19)."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WaitTool20261101",
+                "description": "Wait tool (2026-11-01)."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "wait_20261101"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "Wait tool (2026-11-01)."
           }
         ]
       },
@@ -9661,6 +9684,40 @@
           "content"
         ],
         "type": "object"
+      },
+      "WaitTool20261101": {
+        "description": "The tool that the model calls when it has nothing to do until a running tool call has a result.\n\nDeclare it from the first request of a conversation, so that `tools` does not change midway. A\nrequest must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a\nlater result for the same call.\n\nThe API does not wait. After a `wait` call, send your next request when a result is ready, or\nwhen any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In\nthat request, answer the `wait` call with a `tool_result` of its own, and send each ready result\nas a `tool_result` with the `tool_use_id` of the call that it belongs to.",
+        "properties": {
+          "cache_control": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CacheControlEphemeral",
+                "description": "Create a cache control breakpoint at this content block."
+              }
+            ]
+          },
+          "max_wait_seconds": {
+            "type": "number"
+          },
+          "name": {
+            "$ref": "#/components/schemas/WaitToolName",
+            "description": "Name of the tool.\n\nThis is how the tool will be called by the model and in `tool_use` blocks."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "WaitToolName": {
+        "description": "A fixed discriminant.\n\nThis type has a single variant, and always round-trips to the same value.",
+        "enum": [
+          "wait"
+        ],
+        "type": "string"
       },
       "WebFetchBlock": {
         "description": "A successful web fetch result block.",
