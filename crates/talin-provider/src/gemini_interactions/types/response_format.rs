@@ -187,6 +187,10 @@ string_enum! {
         /// 4K image size.
         #[serde(rename = "4K")]
         Size4K,
+
+        /// 8K image size.
+        #[serde(rename = "8K")]
+        Size8K,
     }
 }
 
