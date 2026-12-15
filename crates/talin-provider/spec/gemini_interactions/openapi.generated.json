@@ -1955,6 +1955,19 @@
           }
         ]
       },
+      "ImageAnnotationDelta": {
+        "description": "A streamed image annotation update.",
+        "properties": {
+          "annotations": {
+            "description": "Citation information for model-generated image content.",
+            "items": {
+              "$ref": "#/components/schemas/ImageAnnotation"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "ImageAspectRatio": {
         "description": "The aspect ratio for an image output.",
         "enum": [
@@ -4349,6 +4362,26 @@
               }
             ],
             "description": "A tool search result."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ImageAnnotationDelta",
+                "description": "An image annotation."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "image_annotation_delta"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "An image annotation."
           }
         ],
         "type": "object"

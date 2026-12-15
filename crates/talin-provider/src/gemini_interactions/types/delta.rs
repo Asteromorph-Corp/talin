@@ -2,11 +2,11 @@ use serde::{Deserialize, Serialize};
 use serde_with::base64::Base64;
 use serde_with::{serde_as, skip_serializing_none};
 
-use super::{
+use crate::gemini_interactions::types::{
     Annotation, AudioMimeType, CodeExecutionCallArguments, Content, DocumentMimeType,
     FunctionResultValue, GoogleMapsCallArguments, GoogleMapsResult, GoogleSearchCallArguments,
-    GoogleSearchResult, ImageMimeType, MediaResolution, ToolSearchCallStepArguments,
-    ToolSearchResultTool, UrlContextCallArguments, UrlContextResult,
+    GoogleSearchResult, ImageAnnotation, ImageMimeType, MediaResolution,
+    ToolSearchCallStepArguments, ToolSearchResultTool, UrlContextCallArguments, UrlContextResult,
 };
 use crate::utils::{string_enum, tagged_enum};
 
@@ -120,6 +120,8 @@ tagged_enum! {
         ProcessingResult(ProcessingResultDelta),
         /// A tool search result.
         ToolSearchResult(ToolSearchResultDelta),
+        /// An image annotation.
+        ImageAnnotationDelta(ImageAnnotationDelta),
     }
 }
 
@@ -536,6 +538,17 @@ pub struct GoogleMapsResultDelta {
     #[serde_as(as = "Option<Base64>")]
     #[cfg_attr(test, schema(value_type = String, format = Byte))]
     pub signature: Option<Vec<u8>>,
+}
+
+/// A streamed image annotation update.
+#[skip_serializing_none]
+#[cfg_attr(test, derive(utoipa::ToSchema))]
+#[derive(Serialize, Deserialize, Debug, Clone)]
+#[non_exhaustive]
+pub struct ImageAnnotationDelta {
+    /// Citation information for model-generated image content.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub annotations: Option<Vec<ImageAnnotation>>,
 }
 
 /// A streamed MCP server tool result.
