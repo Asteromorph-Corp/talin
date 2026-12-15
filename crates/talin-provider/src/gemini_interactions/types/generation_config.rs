@@ -63,6 +63,11 @@ pub struct GenerationConfig {
     /// Configuration for video generation.
     #[cfg_attr(test, schema(nullable = false))]
     pub video_config: Option<VideoConfig>,
+
+    /// When true, the arguments of a single function call stream out in multiple `arguments_delta`
+    /// pieces. Independent of the tool choice mode.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub stream_function_call_arguments: Option<bool>,
 }
 
 /// Configuration for image generation.

@@ -1551,6 +1551,10 @@
             },
             "type": "array"
           },
+          "stream_function_call_arguments": {
+            "description": "When true, the arguments of a single function call stream out in multiple `arguments_delta`\npieces. Independent of the tool choice mode.",
+            "type": "boolean"
+          },
           "structured_speech_config": {
             "description": "Configuration for speech generation, one entry per speaker.",
             "oneOf": [
