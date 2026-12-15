@@ -106,6 +106,10 @@ pub struct ImageResponseFormat {
     /// The MIME type of the image output.
     #[cfg_attr(test, schema(nullable = false))]
     pub mime_type: Option<ImageOutputMimeType>,
+
+    /// Background transparency mode for the image output.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub background: Option<ImageBackground>,
 }
 
 string_enum! {
@@ -204,6 +208,26 @@ string_enum! {
         /// PNG image format.
         #[serde(rename = "image/png")]
         Png
+    }
+}
+
+string_enum! {
+    /// The background transparency mode for an image output.
+    #[serde(rename_all = "snake_case")]
+    pub enum ImageBackground {
+        /// The model automatically decides whether the background is transparent or opaque based on the prompt.
+        ///
+        /// Supported when the output MIME type is `image/png`, `image/jpeg`, or unset (when unset, transparent images are returned as `image/png` and opaque images as `image/jpeg`).
+        Auto,
+
+        /// Generates an image with a transparent background.
+        ///
+        /// Supported when the\noutput MIME type is `image/png` or unset (unset returns `image/png`);
+        /// fails with `INVALID_ARGUMENT` when the output MIME type is `image/jpeg`.
+        Transparent,
+
+        /// Generates an image with an opaque background.
+        Opaque,
     }
 }
 

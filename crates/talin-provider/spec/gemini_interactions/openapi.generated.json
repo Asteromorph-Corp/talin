@@ -1988,6 +1988,15 @@
         ],
         "type": "string"
       },
+      "ImageBackground": {
+        "description": "The background transparency mode for an image output.",
+        "enum": [
+          "auto",
+          "transparent",
+          "opaque"
+        ],
+        "type": "string"
+      },
       "ImageConfig": {
         "deprecated": true,
         "description": "Configuration for image generation.\n\nDeprecated in favour of an image [`ResponseFormat`](super::ResponseFormat).",
@@ -2102,6 +2111,10 @@
           "aspect_ratio": {
             "$ref": "#/components/schemas/ImageAspectRatio",
             "description": "The aspect ratio for the image output."
+          },
+          "background": {
+            "$ref": "#/components/schemas/ImageBackground",
+            "description": "Background transparency mode for the image output."
           },
           "delivery": {
             "$ref": "#/components/schemas/Delivery",
