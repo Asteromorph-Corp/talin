@@ -921,6 +921,10 @@ pub struct WordInfo {
     /// The transcribed word.
     #[cfg_attr(test, schema(nullable = false))]
     pub text: Option<String>,
+
+    /// Primary BCP-47 language tag (e.g. \"en-US\", \"fr-FR\").
+    #[cfg_attr(test, schema(nullable = false))]
+    pub language_code: Option<String>,
 }
 
 impl Content {
@@ -1578,6 +1582,12 @@ impl WordInfo {
     /// Sets the transcribed word.
     pub fn with_text(mut self, text: impl Into<String>) -> Self {
         self.text = Some(text.into());
+        self
+    }
+
+    /// Sets the primary BCP-47 language tag for the word.
+    pub fn with_language_code(mut self, language_code: impl Into<String>) -> Self {
+        self.language_code = Some(language_code.into());
         self
     }
 }

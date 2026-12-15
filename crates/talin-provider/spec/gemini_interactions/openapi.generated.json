@@ -5576,6 +5576,10 @@
             "format": "google-duration",
             "type": "string"
           },
+          "language_code": {
+            "description": "Primary BCP-47 language tag (e.g. \\\"en-US\\\", \\\"fr-FR\\\").",
+            "type": "string"
+          },
           "speaker": {
             "description": "Speaker label for this word (e.g. `\"spk_1\"`, `\"spk_2\"`).\n\nPresent when `diarization_mode` is set in `TranscriptionConfig`.",
             "type": "string"
