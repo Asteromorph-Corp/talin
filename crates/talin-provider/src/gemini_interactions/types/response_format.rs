@@ -200,6 +200,10 @@ string_enum! {
         /// JPEG image format.
         #[serde(rename = "image/jpeg")]
         Jpeg,
+
+        /// PNG image format.
+        #[serde(rename = "image/png")]
+        Png
     }
 }
 

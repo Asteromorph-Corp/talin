@@ -2008,7 +2008,8 @@
       "ImageOutputMimeType": {
         "description": "The MIME type of an image output.",
         "enum": [
-          "image/jpeg"
+          "image/jpeg",
+          "image/png"
         ],
         "type": "string"
       },
