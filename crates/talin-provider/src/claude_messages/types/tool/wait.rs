@@ -23,7 +23,8 @@ pub struct WaitTool20261101 {
     /// This is how the tool will be called by the model and in `tool_use` blocks.
     name: WaitToolName,
 
-    /// The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+    /// The longest that one wait may last, in seconds. The model is told this limit. The API does
+    /// not enforce it, so your code must end the wait.
     ///
     /// minimum: 1, maximum: 86400
     #[cfg_attr(test, schema(schema_with = crate::claude_messages::spec::schema::number_schema))]
@@ -32,7 +33,6 @@ pub struct WaitTool20261101 {
     /// Create a cache control breakpoint at this content block.
     cache_control: Option<CacheControlEphemeral>,
 }
-
 
 fixed_value!(WaitToolName::Wait);
 
