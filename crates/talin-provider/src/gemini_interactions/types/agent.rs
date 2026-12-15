@@ -122,6 +122,14 @@ pub enum KnownModel {
     /// Gemini 4 Neon
     #[serde(rename = "gemini-4-neon")]
     Gemini4Neon,
+
+    /// Gemini Nano Banana 3
+    #[serde(rename = "gemini-nano-banana-3")]
+    GeminiNanoBanana3,
+
+    /// Gemini Transcribe 1
+    #[serde(rename = "gemini-transcribe-1")]
+    GeminiTranscribe1,
 }
 
 /// The agent to interact with.
