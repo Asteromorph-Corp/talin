@@ -5106,6 +5106,10 @@
             "format": "int32",
             "type": "integer"
           },
+          "image_url": {
+            "description": "The URL of the image from the source used for grounding.",
+            "type": "string"
+          },
           "start_index": {
             "description": "Start of segment of the response that is attributed to this source, in bytes.",
             "format": "int32",

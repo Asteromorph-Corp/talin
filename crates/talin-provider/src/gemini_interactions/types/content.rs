@@ -790,6 +790,10 @@ pub struct UrlCitation {
     /// The URL.
     #[cfg_attr(test, schema(nullable = false))]
     pub url: Option<String>,
+
+    /// The URL of the image from the source used for grounding.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub image_url: Option<String>,
 }
 
 /// A file citation annotation.
@@ -1402,6 +1406,12 @@ impl UrlCitation {
     /// Sets the URL.
     pub fn with_url(mut self, url: impl Into<String>) -> Self {
         self.url = Some(url.into());
+        self
+    }
+
+    /// Sets the URL of the image from the source used for grounding.
+    pub fn with_image_url(mut self, image_url: impl Into<String>) -> Self {
+        self.image_url = Some(image_url.into());
         self
     }
 }
