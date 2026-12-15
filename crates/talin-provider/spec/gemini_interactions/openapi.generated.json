@@ -3809,6 +3809,26 @@
               }
             ],
             "description": "The result of a tool search tool call."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SystemInputStep",
+                "description": "A mid-conversation developer instruction step."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "system_input"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "A mid-conversation developer instruction step."
           }
         ],
         "type": "object"
@@ -4443,6 +4463,33 @@
         "required": [
           "index"
         ],
+        "type": "object"
+      },
+      "SystemInputStep": {
+        "description": "A step representing mid-conversation developer instructions.",
+        "properties": {
+          "added_tools": {
+            "description": "Tools dynamically added at this point in the conversation.",
+            "items": {
+              "$ref": "#/components/schemas/Tool"
+            },
+            "type": "array"
+          },
+          "content": {
+            "description": "The content of the system input step.",
+            "items": {
+              "$ref": "#/components/schemas/Content"
+            },
+            "type": "array"
+          },
+          "removed_tools": {
+            "description": "Tools dynamically removed at this point in the conversation.",
+            "items": {
+              "$ref": "#/components/schemas/Tool"
+            },
+            "type": "array"
+          }
+        },
         "type": "object"
       },
       "TextAnnotationDelta": {
