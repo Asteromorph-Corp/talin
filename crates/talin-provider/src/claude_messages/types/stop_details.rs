@@ -46,6 +46,9 @@ string_enum! {
 
         /// `"general_harms"`
         GeneralHarms,
+
+        /// `"cryptanalysis"`
+        Cryptanalysis,
     }
 }
 

@@ -461,7 +461,7 @@
         },
         "type": "object"
       },
-      "BrowserJavascriptExecConfig": {
+      "BrowserJavaScriptExecConfig": {
         "properties": {
           "defer_loading": {
             "description": "Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.",
@@ -1158,7 +1158,7 @@
                 "type": "null"
               },
               {
-                "$ref": "#/components/schemas/BrowserJavascriptExecConfig"
+                "$ref": "#/components/schemas/BrowserJavaScriptExecConfig"
               }
             ]
           },
@@ -4047,7 +4047,6 @@
               "claude-sonnet-4-6",
               "claude-haiku-4-5",
               "claude-haiku-4-5-20251001",
-              "claude-mythos-preview",
               "claude-opus-4-5",
               "claude-opus-4-5-20251101"
             ],
@@ -4392,7 +4391,8 @@
                   "bio",
                   "frontier_llm",
                   "reasoning_extraction",
-                  "general_harms"
+                  "general_harms",
+                  "cryptanalysis"
                 ],
                 "type": "string"
               }
@@ -5739,6 +5739,15 @@
           "is_error": {
             "type": "boolean"
           },
+          "status": {
+            "description": "The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.",
+            "enum": [
+              "running",
+              "completed",
+              "failed"
+            ],
+            "type": "string"
+          },
           "tool_use_id": {
             "description": "pattern: ^[a-zA-Z0-9_-]+$",
             "type": "string"
@@ -5785,7 +5794,7 @@
           }
         ]
       },
-      "ToolSearchToolBm25_20251119": {
+      "ToolSearchToolBM25_20251119": {
         "properties": {
           "allowed_callers": {
             "items": {
@@ -6320,10 +6329,13 @@
             "$ref": "#/components/schemas/WebFetchTool20260318"
           },
           {
-            "$ref": "#/components/schemas/ToolSearchToolBm25_20251119"
+            "$ref": "#/components/schemas/ToolSearchToolBM25_20251119"
           },
           {
             "$ref": "#/components/schemas/ToolSearchToolRegex20251119"
+          },
+          {
+            "$ref": "#/components/schemas/WaitTool20261101"
           }
         ]
       },
@@ -6648,6 +6660,44 @@
         "required": [
           "content",
           "role"
+        ],
+        "type": "object"
+      },
+      "WaitTool20261101": {
+        "description": "The tool that the model calls when it has nothing to do until a running\ntool call has a result.\n\nDeclare it from the first request of a conversation, so that `tools` does not\nchange midway. A request must declare it once `messages` holds a `tool_result`\nwhose `status` is `running`, or a later result for the same call.\n\nThe API does not wait. After a `wait` call, send your next request when a\nresult is ready, or when any `timeout_seconds` in the `wait` call's input or\nyour `max_wait_seconds` has passed. In that request, answer the `wait` call\nwith a `tool_result` of its own, and send each ready result as a `tool_result`\nwith the `tool_use_id` of the call that it belongs to.",
+        "properties": {
+          "cache_control": {
+            "description": "Create a cache control breakpoint at this content block.",
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CacheControlEphemeral"
+              }
+            ]
+          },
+          "max_wait_seconds": {
+            "description": "The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.\n\nminimum: 1, maximum: 86400",
+            "type": "number"
+          },
+          "name": {
+            "description": "Name of the tool.\n\nThis is how the tool will be called by the model and in `tool_use` blocks.",
+            "enum": [
+              "wait"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "wait_20261101"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "name"
         ],
         "type": "object"
       },
