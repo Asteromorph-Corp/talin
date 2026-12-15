@@ -6005,7 +6005,8 @@
           "bio",
           "frontier_llm",
           "reasoning_extraction",
-          "general_harms"
+          "general_harms",
+          "cryptanalysis"
         ],
         "type": "string"
       },
