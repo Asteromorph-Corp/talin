@@ -333,6 +333,26 @@
         },
         "type": "object"
       },
+      "CacheControl": {
+        "description": "Request-level prefix caching controls for a turn.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/RequestCacheControl",
+            "description": "Request-level prefix caching controls."
+          },
+          {
+            "$ref": "#/components/schemas/CacheControlMode",
+            "description": "Request-level prefix caching mode."
+          }
+        ]
+      },
+      "CacheControlMode": {
+        "description": "Request-level prefix caching mode.",
+        "enum": [
+          "off"
+        ],
+        "type": "string"
+      },
       "CodeExecution": {
         "description": "A tool that can be used by the model to execute code.",
         "type": "object"
@@ -736,6 +756,10 @@
           "background": {
             "description": "Whether to run the model interaction in the background.",
             "type": "boolean"
+          },
+          "cache_control": {
+            "$ref": "#/components/schemas/CacheControl",
+            "description": "Request-level prefix caching controls for this turn. When omitted, the project or platform\ndefault applies. Not stored or inherited across `previous_interaction_id` turns."
           },
           "continuation_token": {
             "description": "Opaque token to resume a long decode. Pass the latest token back unchanged to continue\ndecoding.",
@@ -1527,6 +1551,10 @@
             },
             "type": "array"
           },
+          "stream_function_call_arguments": {
+            "description": "When true, the arguments of a single function call stream out in multiple `arguments_delta`\npieces. Independent of the tool choice mode.",
+            "type": "boolean"
+          },
           "structured_speech_config": {
             "description": "Configuration for speech generation, one entry per speaker.",
             "oneOf": [
@@ -1910,6 +1938,64 @@
         ],
         "type": "string"
       },
+      "ImageAnnotation": {
+        "description": "Metadata and annotations for an image.",
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ImageMetadata",
+                "description": "Metadata describing how the model uses an input image."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "image_metadata"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "Metadata describing how the model uses an input image."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ImageUrlCitation",
+                "description": "A URL citation annotation."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "url_citation"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "A URL citation annotation."
+          }
+        ]
+      },
+      "ImageAnnotationDelta": {
+        "description": "A streamed image annotation update.",
+        "properties": {
+          "annotations": {
+            "description": "Citation information for model-generated image content.",
+            "items": {
+              "$ref": "#/components/schemas/ImageAnnotation"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "ImageAspectRatio": {
         "description": "The aspect ratio for an image output.",
         "enum": [
@@ -1930,6 +2016,15 @@
         ],
         "type": "string"
       },
+      "ImageBackground": {
+        "description": "The background transparency mode for an image output.",
+        "enum": [
+          "auto",
+          "transparent",
+          "opaque"
+        ],
+        "type": "string"
+      },
       "ImageConfig": {
         "deprecated": true,
         "description": "Configuration for image generation.\n\nDeprecated in favour of an image [`ResponseFormat`](super::ResponseFormat).",
@@ -1941,6 +2036,10 @@
           "image_size": {
             "description": "The size of the generated image.",
             "type": "string"
+          },
+          "task": {
+            "$ref": "#/components/schemas/ImageTask",
+            "description": "Image task.\n\nIf not specified, the model decides what to do from\\nthe input prompt and images."
           }
         },
         "type": "object"
@@ -1948,6 +2047,13 @@
       "ImageContent": {
         "description": "An image content block.",
         "properties": {
+          "annotations": {
+            "description": "Metadata and annotations for this image.",
+            "items": {
+              "$ref": "#/components/schemas/ImageAnnotation"
+            },
+            "type": "array"
+          },
           "data": {
             "description": "The image content bytes.",
             "format": "byte",
@@ -1991,6 +2097,16 @@
         },
         "type": "object"
       },
+      "ImageMetadata": {
+        "description": "Metadata describing how the model uses an input image.",
+        "properties": {
+          "reference_type": {
+            "$ref": "#/components/schemas/ImageReferenceType",
+            "description": "How the model uses this image."
+          }
+        },
+        "type": "object"
+      },
       "ImageMimeType": {
         "description": "The mime type of an image.",
         "enum": [
@@ -2008,7 +2124,16 @@
       "ImageOutputMimeType": {
         "description": "The MIME type of an image output.",
         "enum": [
-          "image/jpeg"
+          "image/jpeg",
+          "image/png"
+        ],
+        "type": "string"
+      },
+      "ImageReferenceType": {
+        "description": "How the model uses the image.",
+        "enum": [
+          "base_image",
+          "mask"
         ],
         "type": "string"
       },
@@ -2018,6 +2143,10 @@
           "aspect_ratio": {
             "$ref": "#/components/schemas/ImageAspectRatio",
             "description": "The aspect ratio for the image output."
+          },
+          "background": {
+            "$ref": "#/components/schemas/ImageBackground",
+            "description": "Background transparency mode for the image output."
           },
           "delivery": {
             "$ref": "#/components/schemas/Delivery",
@@ -2040,9 +2169,36 @@
           "512",
           "1K",
           "2K",
-          "4K"
+          "4K",
+          "8K"
         ],
         "type": "string"
+      },
+      "ImageTask": {
+        "description": "The task for image generation.",
+        "enum": [
+          "upscale",
+          "svg_layering"
+        ],
+        "type": "string"
+      },
+      "ImageUrlCitation": {
+        "description": "A URL citation annotation.",
+        "properties": {
+          "image_url": {
+            "description": "The URL of the image from the source used for grounding.",
+            "type": "string"
+          },
+          "title": {
+            "description": "The title of the URL.",
+            "type": "string"
+          },
+          "url": {
+            "description": "The URL.",
+            "type": "string"
+          }
+        },
+        "type": "object"
       },
       "Interaction": {
         "description": "The Interaction resource.\n\nAn interaction is the stateful, step-based unit of the Interactions API. It is returned\nwhen creating, retrieving, or cancelling an interaction.",
@@ -2054,6 +2210,10 @@
           "agent_config": {
             "$ref": "#/components/schemas/AgentConfig",
             "description": "Configuration parameters for the agent interaction."
+          },
+          "cache_control": {
+            "$ref": "#/components/schemas/CacheControl",
+            "description": "Request-level prefix caching controls for this turn. When omitted, the project or platform\ndefault applies. Not stored or inherited across `previous_interaction_id` turns."
           },
           "continuation_token": {
             "description": "Opaque token to resume a long decode when the status is `requires_continuation`. Pass it\nback unchanged in the next create request to continue decoding.",
@@ -2558,7 +2718,9 @@
           "gemini-4-argon",
           "gemini-4-carbon",
           "gemini-4-hydrogen",
-          "gemini-4-neon"
+          "gemini-4-neon",
+          "gemini-nano-banana-3",
+          "gemini-transcribe-1"
         ],
         "type": "string"
       },
@@ -2945,6 +3107,19 @@
             "type": "array"
           }
         },
+        "type": "object"
+      },
+      "RequestCacheControl": {
+        "description": "Request-level prefix caching controls.",
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/CacheControlMode",
+            "description": "Request-level prefix caching mode."
+          }
+        },
+        "required": [
+          "mode"
+        ],
         "type": "object"
       },
       "ResponseFormat": {
@@ -3704,6 +3879,26 @@
               }
             ],
             "description": "The result of a tool search tool call."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SystemInputStep",
+                "description": "A mid-conversation developer instruction step."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "system_input"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "A mid-conversation developer instruction step."
           }
         ],
         "type": "object"
@@ -4257,6 +4452,26 @@
               }
             ],
             "description": "A tool search result."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ImageAnnotationDelta",
+                "description": "An image annotation."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "image_annotation_delta"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "An image annotation."
           }
         ],
         "type": "object"
@@ -4318,6 +4533,33 @@
         "required": [
           "index"
         ],
+        "type": "object"
+      },
+      "SystemInputStep": {
+        "description": "A step representing mid-conversation developer instructions.",
+        "properties": {
+          "added_tools": {
+            "description": "Tools dynamically added at this point in the conversation.",
+            "items": {
+              "$ref": "#/components/schemas/Tool"
+            },
+            "type": "array"
+          },
+          "content": {
+            "description": "The content of the system input step.",
+            "items": {
+              "$ref": "#/components/schemas/Content"
+            },
+            "type": "array"
+          },
+          "removed_tools": {
+            "description": "Tools dynamically removed at this point in the conversation.",
+            "items": {
+              "$ref": "#/components/schemas/Tool"
+            },
+            "type": "array"
+          }
+        },
         "type": "object"
       },
       "TextAnnotationDelta": {
@@ -4934,6 +5176,10 @@
             "format": "int32",
             "type": "integer"
           },
+          "image_url": {
+            "description": "The URL of the image from the source used for grounding.",
+            "type": "string"
+          },
           "start_index": {
             "description": "Start of segment of the response that is attributed to this source, in bytes.",
             "format": "int32",
@@ -5398,6 +5644,10 @@
           "end_offset": {
             "description": "End offset in time of the word relative to the start of the audio.\n\nPresent when `timestamp_granularities` contains `\"word\"`.",
             "format": "google-duration",
+            "type": "string"
+          },
+          "language_code": {
+            "description": "Primary BCP-47 language tag (e.g. \\\"en-US\\\", \\\"fr-FR\\\").",
             "type": "string"
           },
           "speaker": {

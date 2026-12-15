@@ -147,6 +147,7 @@ mod normalize {
         ("Annotation", "type"),
         ("Step", "type"),
         ("ThoughtContent", "type"),
+        ("ImageAnnotation", "type"),
         ("FunctionResultSubContent", "type"),
         ("ToolSearchResultTool", "type"),
         ("Tool", "type"),
