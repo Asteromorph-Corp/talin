@@ -22,7 +22,7 @@ pub enum CacheControl {
 #[non_exhaustive]
 pub struct RequestCacheControl {
     /// Request-level prefix caching mode.
-    mode: CacheControlMode,
+    pub mode: CacheControlMode,
 }
 
 string_enum! {
@@ -31,5 +31,12 @@ string_enum! {
     pub enum CacheControlMode {
         /// Disables all cache writes for this turn while still allowing cached-read lookups.
         Off,
+    }
+}
+
+impl RequestCacheControl {
+    /// Creates a new `RequestCacheControl` with the given mode.
+    pub fn new(mode: CacheControlMode) -> Self {
+        Self { mode }
     }
 }
