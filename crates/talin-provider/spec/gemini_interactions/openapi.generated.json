@@ -1910,6 +1910,51 @@
         ],
         "type": "string"
       },
+      "ImageAnnotation": {
+        "description": "Metadata and annotations for an image.",
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ImageMetadata",
+                "description": "Metadata describing how the model uses an input image."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "image_metadata"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "Metadata describing how the model uses an input image."
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ImageUrlCitation",
+                "description": "A URL citation annotation."
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "url_citation"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "A URL citation annotation."
+          }
+        ]
+      },
       "ImageAspectRatio": {
         "description": "The aspect ratio for an image output.",
         "enum": [
@@ -1948,6 +1993,13 @@
       "ImageContent": {
         "description": "An image content block.",
         "properties": {
+          "annotations": {
+            "description": "Metadata and annotations for this image.",
+            "items": {
+              "$ref": "#/components/schemas/ImageAnnotation"
+            },
+            "type": "array"
+          },
           "data": {
             "description": "The image content bytes.",
             "format": "byte",
@@ -1991,6 +2043,16 @@
         },
         "type": "object"
       },
+      "ImageMetadata": {
+        "description": "Metadata describing how the model uses an input image.",
+        "properties": {
+          "reference_type": {
+            "$ref": "#/components/schemas/ImageReferenceType",
+            "description": "How the model uses this image."
+          }
+        },
+        "type": "object"
+      },
       "ImageMimeType": {
         "description": "The mime type of an image.",
         "enum": [
@@ -2010,6 +2072,14 @@
         "enum": [
           "image/jpeg",
           "image/png"
+        ],
+        "type": "string"
+      },
+      "ImageReferenceType": {
+        "description": "How the model uses the image.",
+        "enum": [
+          "base_image",
+          "mask"
         ],
         "type": "string"
       },
@@ -2045,6 +2115,24 @@
           "8K"
         ],
         "type": "string"
+      },
+      "ImageUrlCitation": {
+        "description": "A URL citation annotation.",
+        "properties": {
+          "image_url": {
+            "description": "The URL of the image from the source used for grounding.",
+            "type": "string"
+          },
+          "title": {
+            "description": "The title of the URL.",
+            "type": "string"
+          },
+          "url": {
+            "description": "The URL.",
+            "type": "string"
+          }
+        },
+        "type": "object"
       },
       "Interaction": {
         "description": "The Interaction resource.\n\nAn interaction is the stateful, step-based unit of the Interactions API. It is returned\nwhen creating, retrieving, or cancelling an interaction.",

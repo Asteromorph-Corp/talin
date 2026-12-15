@@ -100,6 +100,10 @@ pub struct ImageContent {
     #[cfg_attr(test, schema(nullable = false))]
     pub resolution: Option<MediaResolution>,
 
+    /// Metadata and annotations for this image.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub annotations: Option<Vec<ImageAnnotation>>,
+
     /// The URI of the image.
     #[cfg_attr(test, schema(nullable = false))]
     pub uri: Option<String>,
@@ -109,6 +113,63 @@ pub struct ImageContent {
     #[serde(flatten)]
     #[cfg_attr(test, schema(ignore))]
     extra: BTreeMap<String, serde_json::Value>,
+}
+
+tagged_enum! {
+    /// Metadata and annotations for an image.
+    #[derive(Serialize, Deserialize, Debug, Clone)]
+    #[serde(tag = "type", rename_all = "snake_case")]
+    pub enum ImageAnnotation {
+        /// Metadata describing how the model uses an input image.
+        ImageMetadata(ImageMetadata),
+        /// A URL citation annotation.
+        UrlCitation(ImageUrlCitation),
+    }
+}
+
+/// Metadata describing how the model uses an input image.
+#[skip_serializing_none]
+#[cfg_attr(test, derive(utoipa::ToSchema))]
+#[derive(Serialize, Deserialize, Debug, Clone, Default)]
+#[non_exhaustive]
+pub struct ImageMetadata {
+    /// How the model uses this image.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub reference_type: Option<ImageReferenceType>,
+}
+
+string_enum! {
+    /// How the model uses the image.
+    #[serde(rename_all = "snake_case")]
+    pub enum ImageReferenceType {
+        /// The image to edit; the mask is applied to it. At most one per turn.
+        ///
+        /// If no image is marked, the model selects the image to edit.
+        BaseImage,
+        /// A mask over the base image. White pixels mark the area to edit.
+        ///
+        /// Exactly one per masked edit; must match the base image's size.
+        Mask,
+    }
+}
+
+/// A URL citation annotation.
+#[skip_serializing_none]
+#[cfg_attr(test, derive(utoipa::ToSchema))]
+#[derive(Serialize, Deserialize, Debug, Clone, Default)]
+#[non_exhaustive]
+pub struct ImageUrlCitation {
+    /// The title of the URL.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub title: Option<String>,
+
+    /// The URL.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub url: Option<String>,
+
+    /// The URL of the image from the source used for grounding.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub image_url: Option<String>,
 }
 
 /// An audio content block.
@@ -874,6 +935,7 @@ impl Content {
             data: Some(data),
             mime_type: Some(mime_type),
             resolution: None,
+            annotations: None,
             uri: None,
             extra: BTreeMap::new(),
         })
@@ -898,6 +960,7 @@ impl Content {
             data: None,
             mime_type: Some(mime_type),
             resolution: None,
+            annotations: None,
             uri: Some(uri.into()),
             extra: BTreeMap::new(),
         })
@@ -1016,9 +1079,53 @@ impl ImageContent {
         self
     }
 
+    /// Sets the citation annotations for this image block.
+    pub fn with_annotations(mut self, annotations: Vec<ImageAnnotation>) -> Self {
+        self.annotations = Some(annotations);
+        self
+    }
+
     /// Sets the URI of the image.
     pub fn with_uri(mut self, uri: impl Into<String>) -> Self {
         self.uri = Some(uri.into());
+        self
+    }
+}
+
+impl ImageMetadata {
+    /// Creates a new [`ImageMetadata`].
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Sets the reference type of the image.
+    pub fn with_reference_type(mut self, reference_type: ImageReferenceType) -> Self {
+        self.reference_type = Some(reference_type);
+        self
+    }
+}
+
+impl ImageUrlCitation {
+    /// Creates a new [`ImageUrlCitation`].
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Sets the title of the URL.
+    pub fn with_title(mut self, title: impl Into<String>) -> Self {
+        self.title = Some(title.into());
+        self
+    }
+
+    /// Sets the URL.
+    pub fn with_url(mut self, url: impl Into<String>) -> Self {
+        self.url = Some(url.into());
+        self
+    }
+
+    /// Sets the URL of the image from the source used for grounding.
+    pub fn with_image_url(mut self, image_url: impl Into<String>) -> Self {
+        self.image_url = Some(image_url.into());
         self
     }
 }
