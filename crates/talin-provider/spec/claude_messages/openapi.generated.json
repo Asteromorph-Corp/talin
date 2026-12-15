@@ -8152,6 +8152,15 @@
         ],
         "type": "object"
       },
+      "ToolCallStatus": {
+        "description": "The state of the tool call after this result.",
+        "enum": [
+          "running",
+          "completed",
+          "failed"
+        ],
+        "type": "string"
+      },
       "ToolCaller": {
         "description": "What invoked a tool.",
         "oneOf": [
@@ -8412,6 +8421,10 @@
           "is_error": {
             "description": "Whether the tool execution resulted in an error.",
             "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ToolCallStatus",
+            "description": "The state of the tool call after this result.\n\nCannot be used together with `is_error`. When unspecified, the call ends as `failed` if\n`is_error` is true and `completed` otherwise."
           },
           "tool_use_id": {
             "description": "The id of the tool use that produced this result.",
