@@ -11,6 +11,7 @@ use super::{
     AgentConfig, AgentOption, Environment, GenerationConfig, ModelOption, ResponseFormats,
     ResponseModality, SafetySetting, ServiceTier, Tool, WebhookConfig,
 };
+use crate::gemini_interactions::types::CacheControl;
 
 /// The body of a request to create an interaction.
 ///
@@ -105,6 +106,11 @@ pub struct ModelInteraction {
     /// Whether the interaction will be streamed.
     #[cfg_attr(test, schema(nullable = false))]
     pub stream: Option<bool>,
+
+    /// Request-level prefix caching controls for this turn. When omitted, the project or platform
+    /// default applies. Not stored or inherited across `previous_interaction_id` turns.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub cache_control: Option<CacheControl>,
 }
 
 /// Parameters for creating an agent interaction.
@@ -240,6 +246,7 @@ impl ModelInteraction {
             background: None,
             store: None,
             stream: None,
+            cache_control: None,
         }
     }
 
@@ -312,6 +319,12 @@ impl ModelInteraction {
     /// Sets where to deliver notifications when the interaction completes.
     pub fn with_webhook_config(mut self, webhook_config: WebhookConfig) -> Self {
         self.webhook_config = Some(webhook_config);
+        self
+    }
+
+    /// Sets the cache control for the turn.
+    pub fn with_cache_control(mut self, cache_control: CacheControl) -> Self {
+        self.cache_control = Some(cache_control);
         self
     }
 }

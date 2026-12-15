@@ -333,6 +333,26 @@
         },
         "type": "object"
       },
+      "CacheControl": {
+        "description": "Request-level prefix caching controls for a turn.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/RequestCacheControl",
+            "description": "Request-level prefix caching controls."
+          },
+          {
+            "$ref": "#/components/schemas/CacheControlMode",
+            "description": "Request-level prefix caching mode."
+          }
+        ]
+      },
+      "CacheControlMode": {
+        "description": "Request-level prefix caching mode.",
+        "enum": [
+          "off"
+        ],
+        "type": "string"
+      },
       "CodeExecution": {
         "description": "A tool that can be used by the model to execute code.",
         "type": "object"
@@ -736,6 +756,10 @@
           "background": {
             "description": "Whether to run the model interaction in the background.",
             "type": "boolean"
+          },
+          "cache_control": {
+            "$ref": "#/components/schemas/CacheControl",
+            "description": "Request-level prefix caching controls for this turn. When omitted, the project or platform\ndefault applies. Not stored or inherited across `previous_interaction_id` turns."
           },
           "continuation_token": {
             "description": "Opaque token to resume a long decode. Pass the latest token back unchanged to continue\ndecoding.",
@@ -2171,6 +2195,10 @@
             "$ref": "#/components/schemas/AgentConfig",
             "description": "Configuration parameters for the agent interaction."
           },
+          "cache_control": {
+            "$ref": "#/components/schemas/CacheControl",
+            "description": "Request-level prefix caching controls for this turn. When omitted, the project or platform\ndefault applies. Not stored or inherited across `previous_interaction_id` turns."
+          },
           "continuation_token": {
             "description": "Opaque token to resume a long decode when the status is `requires_continuation`. Pass it\nback unchanged in the next create request to continue decoding.",
             "format": "byte",
@@ -3063,6 +3091,19 @@
             "type": "array"
           }
         },
+        "type": "object"
+      },
+      "RequestCacheControl": {
+        "description": "Request-level prefix caching controls.",
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/CacheControlMode",
+            "description": "Request-level prefix caching mode."
+          }
+        },
+        "required": [
+          "mode"
+        ],
         "type": "object"
       },
       "ResponseFormat": {

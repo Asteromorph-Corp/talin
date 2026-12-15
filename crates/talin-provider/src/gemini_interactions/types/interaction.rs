@@ -8,6 +8,7 @@ use super::{
     InteractionsInput, ModelOption, ResponseFormat, ResponseModality, SafetySetting, Step, Tool,
     Usage,
 };
+use crate::gemini_interactions::types::CacheControl;
 use crate::utils::string_enum;
 
 /// The Interaction resource.
@@ -122,6 +123,11 @@ pub struct Interaction {
     /// Where to deliver notifications when the interaction completes.
     #[cfg_attr(test, schema(nullable = false))]
     pub webhook_config: Option<WebhookConfig>,
+
+    /// Request-level prefix caching controls for this turn. When omitted, the project or platform
+    /// default applies. Not stored or inherited across `previous_interaction_id` turns.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub cache_control: Option<CacheControl>,
 }
 
 string_enum! {
