@@ -920,7 +920,15 @@
           },
           "type": {
             "description": "The type of the item. Always `\"compaction\"`.",
-            "type": "string"
+            "oneOf": [
+              {
+                "description": "Type tag for a compaction item. Always `\"compaction\"`.",
+                "enum": [
+                  "compaction"
+                ],
+                "type": "string"
+              }
+            ]
           }
         },
         "required": [
