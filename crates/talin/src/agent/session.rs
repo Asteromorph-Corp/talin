@@ -101,7 +101,7 @@ where
             llm: self.llm,
             prompt: self.prompt,
             transcript: self.transcript,
-            store: None,
+            store: self.store,
             compaction: self.compaction,
             tools: self.tools,
             builtin_tools: self.builtin_tools,
