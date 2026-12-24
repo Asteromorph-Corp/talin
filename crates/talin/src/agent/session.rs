@@ -198,9 +198,8 @@ where
 
     /// Persists the transcript to `store` as the session runs; see [`TranscriptStore`].
     ///
-    /// The store first receives the transcript at the next checkpoint.
-    ///
-    /// To also keep a transcript from an earlier run, call [`restore`](Self::restore) first.
+    /// To load the transcript from the configured store, call [`restore`](Self::restore) before
+    /// you begin the session.
     pub fn with_store(mut self, store: impl TranscriptStore + 'static) -> Self {
         self.store = Some(Box::new(store));
         self
