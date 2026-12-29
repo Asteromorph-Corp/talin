@@ -410,6 +410,21 @@ mod tests {
         }
     }
 
+    #[test]
+    fn schema_enforcement_failure_discards_response() {
+        let client = ClaudeMessages::builder().with_api_key("test").build();
+        let response: MessagesResponse = serde_json::from_value(serde_json::json!({
+            "id": "msg_test", "type": "message", "role": "assistant", "model": "test",
+            "content": [{"type": "tool_use", "id": "toolu_test", "name": "tool", "input": {}}],
+            "stop_reason": "schema_enforcement_failed",
+            "usage": {"input_tokens": 10, "output_tokens": 2},
+        }))
+        .unwrap();
+        let error = client.parse_response(response).unwrap_err();
+        assert!(matches!(error, LlmError::InvalidResponse(_)));
+        assert!(error.is_retryable());
+    }
+
     #[tokio::test]
     #[ignore = "Claude API key is required."]
     async fn test_claude_generate() -> Result<(), Box<dyn Error>> {
