@@ -102,7 +102,6 @@ mod normalize {
         ("InputMessage", "type"),
         ("FunctionToolCallOutput", "type"),
         ("ShellCallOutput", "type"),
-        ("CompactionOutputItem", "type"),
         ("OutputMessage", "type"),
         ("FunctionToolCall", "type"),
         ("Reasoning", "type"),
