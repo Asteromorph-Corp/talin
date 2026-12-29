@@ -11,10 +11,7 @@ use super::{
 };
 
 /// A built-in tool of the Claude Messages API, i.e. every [`ToolUnion`] variant except
-/// [`ToolUnion::Custom`] and the MCP-provided [`ToolUnion::McpToolset`].
-///
-/// The tags here match [`ToolUnion`]'s exactly, so this only ever narrows a [`ToolUnion`]; it
-/// never disagrees with it about what a tag means.
+/// [`ToolUnion::Custom`] and the MCP-provided `ToolUnion::McpToolset`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(tag = "type")]
 #[non_exhaustive]
