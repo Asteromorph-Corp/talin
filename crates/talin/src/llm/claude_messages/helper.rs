@@ -107,6 +107,10 @@ pub(super) fn check_stop_reason(
             });
             Err(refusal_error(details))
         }
+        // The output must be discarded, including any tool calls in it.
+        StopReason::SchemaEnforcementFailed => Err(LlmError::invalid_response(
+            "model output did not match the schema of the output format or strict tool",
+        )),
         // `Other` and any future variant we don't yet handle.
         _ => Err(LlmError::Other(format!(
             "Claude responded with unknown stop reason: {reason:?}"
