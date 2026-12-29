@@ -27,5 +27,8 @@ string_enum! {
 
         /// `"model_context_window_exceeded"`
         ModelContextWindowExceeded,
+
+        /// `"schema_enforcement_failed"`
+        SchemaEnforcementFailed,
     }
 }
