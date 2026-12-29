@@ -1018,6 +1018,9 @@
               {
                 "properties": {
                   "type": {
+                    "enum": [
+                      "compaction"
+                    ],
                     "type": "string"
                   }
                 },

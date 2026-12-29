@@ -31,7 +31,6 @@ tagged_enum! {
         @schema(title = "ShellCallOutput")
         ShellCallOutput(ShellCallOutput),
         /// A compaction item from a previous `/v1/responses/compact` call.
-        @schema(title = "CompactionOutputItem")
         Compaction(CompactionOutputItem),
         /// The model output from a previous response.
         #[serde(untagged)]
