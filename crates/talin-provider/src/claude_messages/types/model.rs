@@ -92,6 +92,14 @@ pub enum KnownModel {
     /// `"claude-mythos-5-2"`
     #[serde(rename = "claude-mythos-5-2")]
     ClaudeMythos52,
+
+    /// `"claude-opus-5-6"`
+    #[serde(rename = "claude-opus-5-6")]
+    ClaudeOpus56,
+
+    /// `"claude-sonnet-5-6"`
+    #[serde(rename = "claude-sonnet-5-6")]
+    ClaudeSonnet56,
 }
 
 impl Model {
@@ -108,6 +116,8 @@ impl KnownModel {
     /// Returns the API identifier of the model.
     fn as_str(&self) -> &'static str {
         match self {
+            KnownModel::ClaudeOpus56 => "claude-opus-5-6",
+            KnownModel::ClaudeSonnet56 => "claude-sonnet-5-6",
             KnownModel::ClaudeHaiku55 => "claude-haiku-5-5",
             KnownModel::ClaudeSonnet55 => "claude-sonnet-5-5",
             KnownModel::ClaudeFable52 => "claude-fable-5-2",
