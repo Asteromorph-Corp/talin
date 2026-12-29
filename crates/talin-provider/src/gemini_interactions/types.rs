@@ -3,6 +3,7 @@
 //! The types are based on the Gemini Interactions API OpenAPI specification.
 
 mod agent;
+mod cache_control;
 mod content;
 mod delta;
 mod environment;
@@ -19,6 +20,7 @@ mod usage;
 mod utils;
 
 pub use agent::*;
+pub use cache_control::*;
 pub use content::*;
 pub use delta::*;
 pub use environment::*;

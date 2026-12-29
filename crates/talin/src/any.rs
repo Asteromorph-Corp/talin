@@ -55,6 +55,7 @@ macro_rules! define_any_agent {
 
         /// An [`Agent`] whose [`Llm`](crate::llm::Llm) is chosen at runtime.
         #[non_exhaustive]
+        #[allow(clippy::large_enum_variant)]
         pub enum AnyAgent<I = $crate::chain::StrCtor, O = $crate::chain::StringCtor>
         where
             I: InputCtor,
@@ -65,6 +66,7 @@ macro_rules! define_any_agent {
 
         /// An [`AgentSession`] whose [`Llm`](crate::llm::Llm) is chosen at runtime.
         #[non_exhaustive]
+        #[allow(clippy::large_enum_variant)]
         pub enum AnyAgentSession<I = $crate::chain::StrCtor, O = $crate::chain::StringCtor>
         where
             I: InputCtor,

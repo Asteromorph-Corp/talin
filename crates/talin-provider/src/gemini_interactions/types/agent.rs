@@ -22,6 +22,8 @@ pub enum ModelOption {
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
 #[serde(rename = "ModelOption")]
+// NOTE: Append new variants at the end. Inserting mid-enum shifts discriminants, which
+// cargo-semver-checks reports as breaking. TODO(0.2.0): regroup variants by family.
 pub enum KnownModel {
     /// The latest release of Gemini Pro.
     #[serde(rename = "gemini-pro-latest")]
@@ -63,18 +65,6 @@ pub enum KnownModel {
     /// Gemini 3.8 Flash
     #[serde(rename = "gemini-3.8-flash")]
     Gemini38Flash,
-    /// Gemini 4 Argon, a frontier model built to solve the hardest problems with depth and
-    /// precision across real-world software engineering and knowledge work.
-    #[serde(rename = "gemini-4-argon")]
-    Gemini4Argon,
-    /// Gemini 4 Carbon, a reasoning model built for sustained agentic coding, multimodal
-    /// knowledge work, scientific discovery, and cybersecurity defense.
-    #[serde(rename = "gemini-4-carbon")]
-    Gemini4Carbon,
-    /// Gemini 4 Hydrogen, a model with frontier-level intelligence, built for fast, dependable
-    /// execution across coding, agentic workflows, and multimodal knowledge work.
-    #[serde(rename = "gemini-4-hydrogen")]
-    Gemini4Hydrogen,
 
     /// A text-to-speech model of the Gemini 3.8 generation.
     #[serde(rename = "gemini-3.8-flash-tts")]
@@ -82,10 +72,6 @@ pub enum KnownModel {
     /// A cost-efficient text-to-speech model of the Gemini 3.8 generation.
     #[serde(rename = "gemini-3.8-flash-lite-tts")]
     Gemini38FlashLiteTts,
-    /// A low-latency speech-to-text model with utterance-based language detection, speaker
-    /// diarization, word-level timestamps, and custom vocabulary biasing.
-    #[serde(rename = "gemini-3.5-transcribe")]
-    Gemini35Transcribe,
 
     /// A native image generation model, optimized for speed, flexibility, and contextual
     /// understanding.
@@ -108,14 +94,46 @@ pub enum KnownModel {
     /// structural coherence.
     #[serde(rename = "lyria-3.5")]
     Lyria35,
-    /// The latest multimodal model for fast, conversational video generation, editing, and
-    /// cinematic control.
-    #[serde(rename = "gemini-omni-1.2-flash")]
-    GeminiOmni12Flash,
     /// A high-performance multimodal model designed for fast, conversational video generation,
     /// editing, and cinematic control.
     #[serde(rename = "gemini-omni-1.1-flash")]
     GeminiOmni11Flash,
+
+    /// A low-latency speech-to-text model with utterance-based language detection, speaker
+    /// diarization, word-level timestamps, and custom vocabulary biasing.
+    #[serde(rename = "gemini-3.5-transcribe")]
+    Gemini35Transcribe,
+
+    /// The latest multimodal model for fast, conversational video generation, editing, and
+    /// cinematic control.
+    #[serde(rename = "gemini-omni-1.2-flash")]
+    GeminiOmni12Flash,
+
+    /// Gemini 4 Argon
+    #[serde(rename = "gemini-4-argon")]
+    Gemini4Argon,
+    /// Gemini 4 Carbon
+    #[serde(rename = "gemini-4-carbon")]
+    Gemini4Carbon,
+    /// Gemini 4 Hydrogen
+    #[serde(rename = "gemini-4-hydrogen")]
+    Gemini4Hydrogen,
+
+    /// Gemini 4 Neon
+    #[serde(rename = "gemini-4-neon")]
+    Gemini4Neon,
+
+    /// Gemini Nano Banana 3
+    #[serde(rename = "gemini-nano-banana-3")]
+    GeminiNanoBanana3,
+
+    /// Gemini Transcribe 1
+    #[serde(rename = "gemini-transcribe-1")]
+    GeminiTranscribe1,
+
+    /// Lyria 4
+    #[serde(rename = "lyria-4")]
+    Lyria4,
 }
 
 /// The agent to interact with.

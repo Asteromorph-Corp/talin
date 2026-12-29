@@ -122,5 +122,6 @@ fn build_interaction(
         updated: partial.updated.unwrap_or_default(),
         usage: partial.usage,
         webhook_config: None,
+        cache_control: None,
     }
 }

@@ -63,6 +63,11 @@ pub struct GenerationConfig {
     /// Configuration for video generation.
     #[cfg_attr(test, schema(nullable = false))]
     pub video_config: Option<VideoConfig>,
+
+    /// When true, the arguments of a single function call stream out in multiple `arguments_delta`
+    /// pieces. Independent of the tool choice mode.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub stream_function_call_arguments: Option<bool>,
 }
 
 /// Configuration for image generation.
@@ -80,6 +85,25 @@ pub struct ImageConfig {
     /// The size of the generated image.
     #[cfg_attr(test, schema(nullable = false, value_type = Option<String>))]
     pub image_size: Option<ImageSize>,
+
+    /// Image task.
+    ///
+    /// If not specified, the model decides what to do from\nthe input prompt and images.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub task: Option<ImageTask>,
+}
+
+string_enum! {
+    /// The task for image generation.
+    #[serde(rename_all = "snake_case")]
+    pub enum ImageTask {
+        /// Upscales the input images to [`ImageConfig::image_size`] without changing their content.
+        ///
+        /// Returns one image per input image, in input order.
+        Upscale,
+        /// Generates an image as separate SVG layers.
+        SvgLayering,
+    }
 }
 
 /// Speaker or speech configuration.
@@ -101,6 +125,10 @@ pub struct SpeakerConfig {
     /// Individual speaker configurations.
     #[cfg_attr(test, schema(nullable = false))]
     pub speakers: Option<Vec<SpeechConfig>>,
+
+    /// Controls text normalization before speech synthesis.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub text_normalization: Option<TextNormalization>,
 }
 
 /// The configuration for speech interaction.
@@ -120,6 +148,19 @@ pub struct SpeechConfig {
     /// The voice of the speaker.
     #[cfg_attr(test, schema(nullable = false))]
     pub voice: Option<String>,
+}
+
+string_enum! {
+    /// Controls text normalization before speech synthesis.
+    #[serde(rename_all = "snake_case")]
+    pub enum TextNormalization {
+        /// Automatically determines whether to apply text normalization based on the model and speech mode.
+        Auto,
+        /// Enables text normalization for numbers, currencies, dates, and units.
+        Enabled,
+        /// Disables text normalization for pre-normalized or phonetic inputs.
+        Disabled,
+    }
 }
 
 /// Configuration for speech recognition (transcription).

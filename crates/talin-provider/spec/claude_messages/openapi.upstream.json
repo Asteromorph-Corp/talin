@@ -461,7 +461,7 @@
         },
         "type": "object"
       },
-      "BrowserJavascriptExecConfig": {
+      "BrowserJavaScriptExecConfig": {
         "properties": {
           "defer_loading": {
             "description": "Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.",
@@ -1158,7 +1158,7 @@
                 "type": "null"
               },
               {
-                "$ref": "#/components/schemas/BrowserJavascriptExecConfig"
+                "$ref": "#/components/schemas/BrowserJavaScriptExecConfig"
               }
             ]
           },
@@ -3825,7 +3825,7 @@
             ]
           },
           "stop_reason": {
-            "description": "The reason that we stopped.\n\nThis may be one the following values:\n\n* `\"end_turn\"`: the model reached a natural stopping point\n* `\"max_tokens\"`: we exceeded the requested `max_tokens` or the model's maximum\n* `\"stop_sequence\"`: one of your provided custom `stop_sequences` was generated\n* `\"tool_use\"`: the model invoked one or more tools\n* `\"pause_turn\"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.\n* `\"refusal\"`: when streaming classifiers intervene to handle potential policy violations\n* `\"model_context_window_exceeded\"`: we exceeded the model's context window\n\nIn non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.",
+            "description": "The reason the response stopped.\n\nPossible values:\n\n* `\"end_turn\"`: The model reached a natural stopping point.\n* `\"max_tokens\"`: The response reached your `max_tokens` limit or the model's maximum.\n* `\"stop_sequence\"`: The model generated one of your `stop_sequences`.\n* `\"tool_use\"`: The model called one or more tools.\n* `\"pause_turn\"`: The API paused a long-running turn. To continue, send the response back as-is in another request.\n* `\"refusal\"`: Streaming classifiers intervened to handle a possible policy violation.\n* `\"model_context_window_exceeded\"`: The model reached its context window limit.\n* `\"schema_enforcement_failed\"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.\n\nThis value is null only in the `message_start` event of a streaming response.",
             "oneOf": [
               {
                 "type": "null"
@@ -4030,6 +4030,8 @@
         "oneOf": [
           {
             "enum": [
+              "claude-opus-5-6",
+              "claude-sonnet-5-6",
               "claude-fable-5-2",
               "claude-mythos-5-2",
               "claude-haiku-5-5",
@@ -4048,10 +4050,7 @@
               "claude-haiku-4-5",
               "claude-haiku-4-5-20251001",
               "claude-opus-4-5",
-              "claude-opus-4-5-20251101",
-              "claude-mythos-preview",
-              "claude-sonnet-4-5",
-              "claude-sonnet-4-5-20250929"
+              "claude-opus-4-5-20251101"
             ],
             "type": "string"
           },
@@ -4394,7 +4393,8 @@
                   "bio",
                   "frontier_llm",
                   "reasoning_extraction",
-                  "general_harms"
+                  "general_harms",
+                  "cryptanalysis"
                 ],
                 "type": "string"
               }
@@ -4694,7 +4694,8 @@
           "tool_use",
           "pause_turn",
           "refusal",
-          "model_context_window_exceeded"
+          "model_context_window_exceeded",
+          "schema_enforcement_failed"
         ],
         "type": "string"
       },
@@ -5741,6 +5742,15 @@
           "is_error": {
             "type": "boolean"
           },
+          "status": {
+            "description": "The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.",
+            "enum": [
+              "running",
+              "completed",
+              "failed"
+            ],
+            "type": "string"
+          },
           "tool_use_id": {
             "description": "pattern: ^[a-zA-Z0-9_-]+$",
             "type": "string"
@@ -5787,7 +5797,7 @@
           }
         ]
       },
-      "ToolSearchToolBm25_20251119": {
+      "ToolSearchToolBM25_20251119": {
         "properties": {
           "allowed_callers": {
             "items": {
@@ -6322,10 +6332,13 @@
             "$ref": "#/components/schemas/WebFetchTool20260318"
           },
           {
-            "$ref": "#/components/schemas/ToolSearchToolBm25_20251119"
+            "$ref": "#/components/schemas/ToolSearchToolBM25_20251119"
           },
           {
             "$ref": "#/components/schemas/ToolSearchToolRegex20251119"
+          },
+          {
+            "$ref": "#/components/schemas/WaitTool20261101"
           }
         ]
       },
@@ -6650,6 +6663,44 @@
         "required": [
           "content",
           "role"
+        ],
+        "type": "object"
+      },
+      "WaitTool20261101": {
+        "description": "The tool that the model calls when it has nothing to do until a running\ntool call has a result.\n\nDeclare it from the first request of a conversation, so that `tools` does not\nchange midway. A request must declare it once `messages` holds a `tool_result`\nwhose `status` is `running`, or a later result for the same call.\n\nThe API does not wait. After a `wait` call, send your next request when a\nresult is ready, or when any `timeout_seconds` in the `wait` call's input or\nyour `max_wait_seconds` has passed. In that request, answer the `wait` call\nwith a `tool_result` of its own, and send each ready result as a `tool_result`\nwith the `tool_use_id` of the call that it belongs to.",
+        "properties": {
+          "cache_control": {
+            "description": "Create a cache control breakpoint at this content block.",
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CacheControlEphemeral"
+              }
+            ]
+          },
+          "max_wait_seconds": {
+            "description": "The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.\n\nminimum: 1, maximum: 86400",
+            "type": "number"
+          },
+          "name": {
+            "description": "Name of the tool.\n\nThis is how the tool will be called by the model and in `tool_use` blocks.",
+            "enum": [
+              "wait"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "wait_20261101"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "name"
         ],
         "type": "object"
       },
@@ -8089,7 +8140,7 @@
                     ]
                   },
                   "max_tokens": {
-                    "description": "The maximum number of tokens to generate before stopping.\n\nNote that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.\n\nSet to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=http#pre-warming-the-cache) without generating a response.\n\nDifferent models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=http) for details.\n\nminimum: 0",
+                    "description": "The maximum number of tokens to generate before stopping.\n\nNote that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.\n\nSet to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=http#pre-warming-the-cache) without generating a response.\n\nDifferent models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=http) for details.\n\nminimum: 0",
                     "type": "number"
                   },
                   "messages": {
@@ -8120,7 +8171,7 @@
                     "type": "string"
                   },
                   "speed": {
-                    "description": "The inference speed mode for this request. `\"fast\"` enables high output-tokens-per-second inference.\n\nSome models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=http) for which models.",
+                    "description": "The inference speed mode for this request. `\"fast\"` enables high output-tokens-per-second inference.\n\nSome models require the `fast-mode-2026-02-01` beta header when `speed` is `\"fast\"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=http) for which models.",
                     "oneOf": [
                       {
                         "type": "null"

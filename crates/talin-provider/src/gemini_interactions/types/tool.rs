@@ -217,6 +217,10 @@ pub struct McpServer {
     #[cfg_attr(test, schema(schema_with = crate::gemini_interactions::spec::schema::map_schema, nullable = false))]
     pub headers: Option<BTreeMap<String, String>>,
 
+    /// Reference to a server-managed credential resource by ID.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub credential: Option<String>,
+
     /// The name of the server.
     #[cfg_attr(test, schema(nullable = false))]
     pub name: Option<String>,
@@ -660,6 +664,7 @@ impl McpServer {
         Self {
             allowed_tools: None,
             headers: None,
+            credential: None,
             name: Some(name.into()),
             url: Some(url.into()),
             defer_loading: None,
@@ -675,6 +680,12 @@ impl McpServer {
     /// Sets the headers sent to the server endpoint.
     pub fn with_headers(mut self, headers: BTreeMap<String, String>) -> Self {
         self.headers = Some(headers);
+        self
+    }
+
+    /// Sets the server-managed credential resource ID
+    pub fn with_credential(mut self, credential: String) -> Self {
+        self.credential = Some(credential);
         self
     }
 

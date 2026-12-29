@@ -13,7 +13,7 @@ jobs:
   # Release unpublished packages
   release-plz-release:
     name: Release-plz release
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     if: github.repository == 'Asteromorph-Corp/talin'
     permissions:
       contents: write
@@ -38,9 +38,6 @@ jobs:
           credential-provider = ["cargo:token"]
           CARGO_EOF
 
-      - name: Setup gh cli
-        uses: dev-hanz-ops/install-gh-cli-action@v0.3.0
-
       - name: Release to crates.io
         uses: release-plz/action@v0.5
         with:
@@ -62,7 +59,7 @@ jobs:
   # Create a PR with the new versions and changelog, preparing the next release.
   release-plz-pr:
     name: Release PR
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.repository == 'Asteromorph-Corp/talin'
     permissions:
       contents: write
@@ -87,25 +84,9 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Configure Cargo auth
-        env:
-          KELLNR_REGISTRY_URL: ${{ secrets.KELLNR_REGISTRY_URL }}
-        run: |
-          mkdir -p ~/.cargo
-          cat > ~/.cargo/config.toml <<CARGO_EOF
-          [registries.kellnr]
-          index = "sparse+https://${KELLNR_REGISTRY_URL}/api/v1/crates/"
-          credential-provider = ["cargo:token"]
-          CARGO_EOF
-
-      - name: Setup gh cli
-        uses: dev-hanz-ops/install-gh-cli-action@v0.3.0
-
       - name: Run release-plz
         uses: release-plz/action@v0.5
         with:
           command: release-pr
-          registry: kellnr
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-          CARGO_REGISTRIES_KELLNR_TOKEN: ${{ secrets.KELLNR_PUBLISH_TOKEN }}

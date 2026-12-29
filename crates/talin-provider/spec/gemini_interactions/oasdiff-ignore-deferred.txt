@@ -14,3 +14,5 @@
 
 #@ 0.2.0 make `ModelInteraction::input` optional, as upstream no longer requires it
 post /{api_version}/interactions the request property `oneOf[subschema #2: CreateModelInteractionParams]/input` became required
+
+#@ 0.2.0 regroup `KnownModel` variants by family (new variants were appended to avoid shifting discriminants)

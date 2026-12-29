@@ -5,8 +5,8 @@ use serde_with::base64::Base64;
 use serde_with::{serde_as, skip_serializing_none};
 
 use super::{Content, Function, ReviewSnippet};
-use crate::gemini_interactions::types::FunctionResultSubContent;
 use crate::gemini_interactions::types::utils::impl_extra_accessors;
+use crate::gemini_interactions::types::{FunctionResultSubContent, Tool};
 use crate::utils::{string_enum, tagged_enum};
 
 tagged_enum! {
@@ -59,7 +59,29 @@ tagged_enum! {
         ToolSearchCall(ToolSearchCallStep),
         /// The result of a tool search tool call.
         ToolSearchResult(ToolSearchResultStep),
+
+        /// A mid-conversation developer instruction step.
+        SystemInput(SystemInputStep),
     }
+}
+
+/// A step representing mid-conversation developer instructions.
+#[skip_serializing_none]
+#[cfg_attr(test, derive(utoipa::ToSchema))]
+#[derive(Serialize, Deserialize, Debug, Clone, Default)]
+#[non_exhaustive]
+pub struct SystemInputStep {
+    /// The content of the system input step.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub content: Option<Vec<Content>>,
+
+    /// Tools dynamically added at this point in the conversation.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub added_tools: Option<Vec<Tool>>,
+
+    /// Tools dynamically removed at this point in the conversation.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub removed_tools: Option<Vec<Tool>>,
 }
 
 /// Input provided by the user.
@@ -843,6 +865,31 @@ impl Step {
 // Each payload can be built directly and converted into a [`Step`] via `.into()`, for example
 // `FunctionResultStep::new(call_id, result).with_name("get_weather").into()`.
 // -------------------------------------------------------------------------------------------------
+
+impl SystemInputStep {
+    /// Creates a [`SystemInputStep`].
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Sets the content blocks.
+    pub fn with_content(mut self, content: Vec<Content>) -> Self {
+        self.content = Some(content);
+        self
+    }
+
+    /// Sets the tools to add at this point in the conversation.
+    pub fn with_added_tools(mut self, tools: Vec<Tool>) -> Self {
+        self.added_tools = Some(tools);
+        self
+    }
+
+    /// Sets the tools to remove at this point in the conversation.
+    pub fn with_removed_tools(mut self, tools: Vec<Tool>) -> Self {
+        self.removed_tools = Some(tools);
+        self
+    }
+}
 
 impl UserInputStep {
     /// Creates a user input step from content blocks.

@@ -5,7 +5,7 @@ use crate::claude_messages::types::{
     BrowserStateBlockParam, CacheControlEphemeral, DocumentBlockParam, ImageBlockParam,
     SearchResultBlockParam, TextBlockParam, TextOrItems, ToolReferenceBlockParam,
 };
-use crate::utils::tagged_enum;
+use crate::utils::{string_enum, tagged_enum};
 
 /// A tool result block within a request message.
 ///
@@ -27,6 +27,13 @@ pub struct ToolResultBlockParam {
         )
     )]
     pub content: Option<TextOrItems<ToolResultBlockParamContent>>,
+
+    /// The state of the tool call after this result.
+    ///
+    /// Cannot be used together with `is_error`. When unspecified, the call ends as `failed` if
+    /// `is_error` is true and `completed` otherwise.
+    #[cfg_attr(test, schema(nullable = false))]
+    pub status: Option<ToolCallStatus>,
 
     /// Whether the tool execution resulted in an error.
     #[cfg_attr(test, schema(nullable = false))]
@@ -89,12 +96,30 @@ tagged_enum! {
     }
 }
 
+string_enum! {
+    /// The state of the tool call after this result.
+    #[serde(rename_all = "snake_case")]
+    pub enum ToolCallStatus {
+        /// Keeps the call open, so that later `user` messages can send more results for it.
+        ///
+        /// Works only for a call to a custom tool that the request defines, and only when the
+        /// model made that call directly, not from code execution.
+        /// The request must then declare the `wait_20261101` tool.
+        Running,
+        /// Ends the tool call as success.
+        Completed,
+        /// Ends the tool call as failure.
+        Failed,
+    }
+}
+
 impl ToolResultBlockParam {
     /// Creates a new [`ToolResultBlockParam`] from the given tool use id.
     pub fn new(tool_use_id: impl Into<String>) -> Self {
         Self {
             tool_use_id: tool_use_id.into(),
             content: None,
+            status: None,
             is_error: None,
             toolset_name: None,
             cache_control: None,
@@ -104,6 +129,12 @@ impl ToolResultBlockParam {
     /// Sets the [`content`](Self::content) of the tool result.
     pub fn with_content(mut self, content: TextOrItems<ToolResultBlockParamContent>) -> Self {
         self.content = Some(content);
+        self
+    }
+
+    /// Sets the [`status`](Self::status) of the tool call after this result.
+    pub fn with_status(mut self, status: ToolCallStatus) -> Self {
+        self.status = Some(status);
         self
     }
 
