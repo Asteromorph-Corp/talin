@@ -38,9 +38,6 @@ jobs:
           credential-provider = ["cargo:token"]
           CARGO_EOF
 
-      - name: Setup gh cli
-        uses: dev-hanz-ops/install-gh-cli-action@v0.3.0
-
       - name: Release to crates.io
         uses: release-plz/action@v0.5
         with:
@@ -86,9 +83,6 @@ jobs:
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
-
-      - name: Setup gh cli
-        uses: dev-hanz-ops/install-gh-cli-action@v0.3.0
 
       - name: Run release-plz
         uses: release-plz/action@v0.5
