@@ -130,6 +130,10 @@ pub enum KnownModel {
     /// Gemini Transcribe 1
     #[serde(rename = "gemini-transcribe-1")]
     GeminiTranscribe1,
+
+    /// Lyria 4
+    #[serde(rename = "lyria-4")]
+    Lyria4,
 }
 
 /// The agent to interact with.

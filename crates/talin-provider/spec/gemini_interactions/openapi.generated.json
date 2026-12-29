@@ -2720,7 +2720,8 @@
           "gemini-4-hydrogen",
           "gemini-4-neon",
           "gemini-nano-banana-3",
-          "gemini-transcribe-1"
+          "gemini-transcribe-1",
+          "lyria-4"
         ],
         "type": "string"
       },
@@ -5568,7 +5569,8 @@
         "description": "A way the model processes a video for understanding.",
         "enum": [
           "static",
-          "agentic"
+          "agentic",
+          "auto"
         ],
         "type": "string"
       },
