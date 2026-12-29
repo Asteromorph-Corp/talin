@@ -9,7 +9,7 @@ members = [
 exclude = ["examples"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.95.0"
 repository = "https://github.com/Asteromorph-Corp/talin"
@@ -37,9 +37,9 @@ meta_variable_misuse = "warn"
 # unused_results = "warn"
 
 [workspace.dependencies]
-talin = { path = "crates/talin", version = "=0.1.0" }
-talin-macros = { path = "crates/talin-macros", version = "=0.1.0" }
-talin-provider = { path = "crates/talin-provider", version = "=0.1.0" }
+talin = { path = "crates/talin", version = "=0.1.1" }
+talin-macros = { path = "crates/talin-macros", version = "=0.1.1" }
+talin-provider = { path = "crates/talin-provider", version = "=0.1.1" }
 
 async-trait = "0.1.92"
 futures = "0.3.30"
