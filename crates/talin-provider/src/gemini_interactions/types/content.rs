@@ -313,6 +313,11 @@ string_enum! {
 
         /// Model-driven dynamic navigation.
         Agentic,
+
+        /// The server picks [`Static`](Self::Static) or [`Agentic`](Self::Agentic) for each video
+        /// based on its duration.
+        /// Short videos are processed statically and long videos agentically.
+        Auto,
     }
 }
 

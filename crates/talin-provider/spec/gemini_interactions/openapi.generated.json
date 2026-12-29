@@ -5568,7 +5568,8 @@
         "description": "A way the model processes a video for understanding.",
         "enum": [
           "static",
-          "agentic"
+          "agentic",
+          "auto"
         ],
         "type": "string"
       },
